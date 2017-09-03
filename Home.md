@@ -9,6 +9,6 @@ Welcome to the drill wiki!
 
 ## [Function](Function-Materialize)
 
-## RealtionExpression
+## RelationExpression
 
 ## PhysicalExecution
