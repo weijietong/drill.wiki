@@ -11,9 +11,9 @@ RecordBatch的一个重要方法``` public IterOutcome next(); ``` ,整个PipeLi
             // loop
           }
 ```
-每个RootExec 都有一个incomming RecordBatch 也就是其孩子的RecordBatch，见```RootExec getRoot(FragmentContext context, SingleSender config, List<RecordBatch> children)``` 方法构造RootExec时，会设置每个RootExec的incomming RecordBatch
+每个RootExec 都有一个incomming RecordBatch 也就是其孩子的RecordBatch，见```RootExec getRoot(FragmentContext context, SingleSender config, List<RecordBatch> children)``` 方法构造RootExec时，会设置每个RootExec的incomming RecordBatch;
 
-- 
+- RootExec 会将next调用转换为抽象的innextNext()方法的调用，这个抽象方法不同的子类有不同的实现，但大同小异，以SingleSenderRootExec为例，
 
 ## WritableBatch
 
