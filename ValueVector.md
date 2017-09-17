@@ -12,6 +12,7 @@ RecordBatch的一个重要方法``` public IterOutcome next(); ``` ,整个PipeLi
           }
 ```
 每个RootExec 都有一个incomming RecordBatch 也就是其孩子的RecordBatch，见```RootExec getRoot(FragmentContext context, SingleSender config, List<RecordBatch> children)``` 方法构造RootExec时，会设置每个RootExec的incomming RecordBatch
+
 - 
 
 ## WritableBatch
