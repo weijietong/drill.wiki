@@ -4,7 +4,11 @@
 
 ### SqlParser.Config
 
-DrillParserConfig
+DrillParserConfig ，扩展指定了自定义的引号定义，parser 实现 等
+
+### SqlAbstractParserImpl ，SqlParserImplFactory 
+
+DrillParserImpl 与 DrillParserWithCompoundIdConverter ，扩展实现自定义的sql语法，如DDL、DML语句 
 
 ### SqlToRelConverter.Config 
 
@@ -35,6 +39,7 @@ DrillRelOptCost ，与`RelOptCostFactory` 相对应的cost模型对象的扩展�
 ### SqlValidatorImpl
 
 DrillValidator 
+
 
 
 
