@@ -1,14 +1,4 @@
 Welcome to the drill wiki!
-## RPC
+# [Chinese](Chinese%5B中文%5D)
 
-## ValueVector
-
-## CodeGeneration
-
-## Foreman
-
-## [Function](Function-Materialize)
-
-## RelationExpression
-
-## PhysicalExecution
+# [English](English)
