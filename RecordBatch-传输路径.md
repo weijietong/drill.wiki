@@ -1,6 +1,5 @@
 ## 接收端
-
- IncommingBuffers 承载了网络对端发来的buffers ,FragmentContext 有IncommingBuffers属性
+  IncommingBuffers 承载了网络对端发来的buffers ,FragmentContext 有IncommingBuffers属性
 
  IncommingBuffers 的重要属性是` Map<Integer, DataCollector> collectorMap;` ,它维护了fragmentId与对应的DataCollector之间的关系，DataCollector 顾名思义是个数据收集器，相当于一个阻塞队列，新收到的buffers会被放在这里，DataCollector 通过` public boolean batchArrived(int minorFragmentId, RawFragmentBatch batch)` 方法将收到的buffers batch 收集起来。
 
