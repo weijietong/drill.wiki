@@ -19,6 +19,11 @@ RecordBatch的一个重要方法``` public IterOutcome next(); ``` ,整个PipeLi
 
 ## WritableBatch
 
+待补充...
+
+## RecordBatchLoader 
+
+RecordBatchLoader 负责将IncommingBuffers中的buffers反序列化转换为对应的ValueVectors.像UnorderedReceiverBatch 、MergingRecordBatch 这样的物理算子负责接收网络对端数据的，都有RecordBatchLoader的属性，用来得到对端发来的ValueVector的集合
 
 ## 接收端
   IncommingBuffers 承载了网络对端发来的buffers ,FragmentContext 有IncommingBuffers属性
@@ -45,8 +50,4 @@ RecordBatch的一个重要方法``` public IterOutcome next(); ``` ,整个PipeLi
 
   发送端的相关算子有：`PartitionSenderRootExec` , `SingleSenderCreator` 
 
-
-## RecordBatchLoader 
-
-RecordBatchLoader 负责将IncommingBuffers中的buffers反序列化转换为对应的ValueVectors.像UnorderedReceiverBatch 、MergingRecordBatch 这样的物理算子负责接收网络对端数据的，都有RecordBatchLoader的属性，用来得到对端发来的ValueVector的集合
 
