@@ -15,8 +15,8 @@
     public boolean isEmpty();
     public void add(T obj);
   }`
-是不是和常见的队列定义很像。
 
+是不是和常见的队列定义很像。  
     BufferQueue有两个实现，`SpoolingRawBatchBuffer` : 超过内存容量的数据写到磁盘 和`UnlimitedRawBatchBuffer` 全放内存没限制。这个BufferQueue的实现非常重要，因为Drill 是pipeline 形式，在不同major fragment间传递数据的，如果下游的major fragment产生数据速率过快，而上游的major fragment 还有的算子又比较耗时，如果不控制下游数据的输出速率的话，上游的major fragment很有可能会积压很多数据，内存爆掉，所以这个速率控制，就是又这个BufferQueue 实现的。
     
     每个网络读过来的data ,被包装成`RawFragmentBatch` ,里面还有个属性`AckSender sender` ,BufferQueue 通过控制何时调用sender.sendOk 和发送端的Sender协同配合，发送端在发送数据的时候，会控制发送速率，只有发送出3个,且3个都有ok确认后，才会继续发送。这块逻辑在`DataTunnel.sendRecordBatch`里实现。
