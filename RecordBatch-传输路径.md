@@ -1,0 +1,8 @@
+## IncomingBuffers
+
+ IncommingBuffers 承载了网络对端发来的buffers ,FragmentContext 有IncommingBuffers属性
+
+
+## RecordBatchLoader 
+
+RecordBatchLoader 负责将IncommingBuffers中的buffers反序列化转换为对应的ValueVectors.像UnorderedReceiverBatch 、MergingRecordBatch 这样的物理算子负责接收网络对端数据的，都有RecordBatchLoader的属性，用来得到对端发来的ValueVector的集合
