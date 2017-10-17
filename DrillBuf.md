@@ -17,5 +17,6 @@ InnerAllocator 负责真正的全局的buffer分配，从ThreadLocal的PoolArea 
 Drill 中增加的BaseAllocator及Accountant、BufferLedger,目的是：
 * Drill定义好一个Allocator，定义好了内存配额
 * 内存分配使用的时候，先校验内存使用是否超过配额，不超过的情况下，记录内存使用量，再真正的向netty的allocator申请真正的内存
+* 提前校验内存是否超额的好处是，超额时抛出自定义的`OutOfMemoryException` 而不是等系统抛出`OutOfMemoryError`,给系统自恢复的契机
 
 
