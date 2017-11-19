@@ -1,2 +1,2 @@
 ## Design
-![design](../design.png)
+[[images/design.png]]
