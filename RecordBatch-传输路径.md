@@ -51,3 +51,8 @@ RecordBatchLoader 负责将IncommingBuffers中的buffers反序列化转换为对
   发送端的相关算子有：`PartitionSenderRootExec` , `SingleSenderCreator` 
 
 
+## ImplCreator
+
+Create RecordBatch tree (PhysicalOperator implementations) for a given PhysicalOperator tree.
+
+
