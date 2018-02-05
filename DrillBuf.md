@@ -10,7 +10,7 @@ VV的内存分配，最终都借助于AllocationManager的静态属性：
  也就是说这个类在一个jvm内有这样一个唯一的对象，这个PooledByteBufAllocatorL 对象借助于内部类 `InnerAllocator` 一个来自于netty 的`PooledByteBufAllocator` . 
 
 
-InnerAllocator 负责真正的全局的buffer分配，内存分配涉及到netty的直接方法是`InnerAllocator.newDirectBufferL`   方法；DrillBuf底层对应的buffer可能是请求小于chunk大小的`PooledUnsafeDirectByteBuf` 或者请求大于chunk大小时的`UnpooledByteBufAllocator`
+InnerAllocator 负责真正的全局的buffer分配，内存分配涉及到netty的直接方法是`InnerAllocator.newDirectBufferL`   方法；DrillBuf底层对应的buffer可能是请求内存小于chunk大小的`PooledUnsafeDirectByteBuf` 或者请求内存大于chunk大小时的`UnpooledByteBufAllocator`
 
 ## Drill在Netty buffer上做的事情
 
