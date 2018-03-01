@@ -1,0 +1,1 @@
+`SimpleParallelizer.getFragments` 方法是入口方法，完成Fragment的并行度设定，运行节点的分配
