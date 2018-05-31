@@ -53,6 +53,21 @@ RecordBatchLoader 负责将IncommingBuffers中的buffers反序列化转换为对
 
 ## ImplCreator
 
+## RootExec
+
+RootExec 触发RootCreator创建RootExec
+
+
+## RootCreator
+RootCreator 触发所有子operator对应的BatchCreator创建对应的RecordBatch ,并将子operator的List<RecordBatch> 作为参数传给RootCreator的getRoot() 方法，创建RootExec
+
+关键接口getRoot()
+
+## BatchCreator
+关键接口getBatch
+
+
+
 Create RecordBatch tree (PhysicalOperator implementations) for a given PhysicalOperator tree.
 
 
