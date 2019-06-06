@@ -36,11 +36,7 @@ build 时，每次插入build keys 到HashTable,都会返回keyIndex;
 
 而插入的这一行实际由两个数值确定，一个是batchIndex 即第几个RecordBatch ，一个是recordIndex 即这个RecordBatch中的第几行;这两个int类型可以合并成一个long类型值 称为compositeIndex，这样 keyIndex 和compositeIndex 之间的对应关系就可以保存下来;
 
-在HashJoinHelper中，就记录了keyIndex 与compositeIndex 直接的关系， 如果有相同的keyIndex 不同的composite index 被插入了，这时候，HashJoinHelper 就要记录下这个冲突链接，表示build 端 某几行相同的build key 的存在；
-
-
-
-以备probe 阶段使用，这个关系保存在HashJoinHelper.startIndices中
+在HashJoinHelper中，就记录了keyIndex 与compositeIndex 直接的关系， 如果有相同的keyIndex 不同的composite index 被插入了，这时候，HashJoinHelper 就要记录下这个冲突链接，表示build 端 某几行相同的build key 的存在；这个以备probe 阶段使用，这个关系保存在HashJoinHelper.startIndices中
 
 
 
