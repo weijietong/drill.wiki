@@ -38,6 +38,13 @@ build 时，每次插入build keys 到HashTable,都会返回keyIndex;
 
 在HashJoinHelper中，就记录了keyIndex 与compositeIndex 直接的关系， 如果有相同的keyIndex 不同的composite index 被插入了，这时候，HashJoinHelper 就要记录下这个冲突链接，表示build 端 某几行相同的build key 的存在；这个以备probe 阶段使用，这个关系保存在HashJoinHelper.startIndices中
 
+## build batch 及build key 存储
+
+build 阶段所有的batch 会存成在HashJoinBatch类里的ExpandableHyperContainer 类型的特殊VectorContainer里,这个batch的container 会在probe 阶段，读取build 表的列数据的时候用到;
+
+构造hashtable的时候，build 表的join key 会额外存放在HashTable 的BatchHolder的VectorContainer里(也就是`htContainer` 变量),这样在probe 阶段比较join key 是否相等的时候，build 表的key 值就是从这个htContainer里取的
+
+probe batch 与probe key 没有额外存储
 
 
 
